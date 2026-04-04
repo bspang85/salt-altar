@@ -1,7 +1,41 @@
-const level1Btn = document.getElementById("level1Btn");
+// Progress system
+const progress = parseInt(localStorage.getItem("saltAltarProgress") || "1");
 
+// Buttons
+const level1Btn = document.getElementById("level1Btn");
+const level2Btn = document.getElementById("level2Btn");
+const level3Btn = document.getElementById("level3Btn");
+
+// Unlock logic
+if (progress >= 2 && level2Btn) {
+  level2Btn.disabled = false;
+  level2Btn.classList.remove("locked");
+  level2Btn.classList.add("unlocked");
+}
+
+if (progress >= 3 && level3Btn) {
+  level3Btn.disabled = false;
+  level3Btn.classList.remove("locked");
+  level3Btn.classList.add("unlocked");
+}
+
+// Navigation
 if (level1Btn) {
-  level1Btn.addEventListener("click", () => {
-    window.location.href = "level1.html";
-  });
+  level1Btn.onclick = () => window.location.href = "level1.html";
+}
+
+if (level2Btn) {
+  level2Btn.onclick = () => {
+    if (!level2Btn.disabled) {
+      window.location.href = "level2.html";
+    }
+  };
+}
+
+if (level3Btn) {
+  level3Btn.onclick = () => {
+    if (!level3Btn.disabled) {
+      window.location.href = "level3.html";
+    }
+  };
 }
