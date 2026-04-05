@@ -7,6 +7,12 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <audio id="themeMusic" autoplay loop muted>
+    <source src="Salt_Altar_Theme.wav" type="audio/wav" />
+  </audio>
+
+  <button id="soundToggle" class="sound-toggle" aria-label="Toggle sound">🔇</button>
+
   <main class="page-shell">
     <header class="site-header">
       <img src="logo.png" alt="Salt Altar" class="header-logo" />
@@ -34,6 +40,26 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const audio = document.getElementById("themeMusic");
+    const soundToggle = document.getElementById("soundToggle");
+
+    soundToggle.addEventListener("click", async () => {
+      try {
+        if (audio.muted) {
+          audio.muted = false;
+          await audio.play();
+          soundToggle.textContent = "🔊";
+        } else {
+          audio.muted = true;
+          soundToggle.textContent = "🔇";
+        }
+      } catch (error) {
+        console.error("Audio toggle failed:", error);
+      }
+    });
+  </script>
 
   <script src="script.js"></script>
 </body>

@@ -139,3 +139,28 @@ body::before {
     grid-template-columns: repeat(2, minmax(120px, 1fr));
   }
 }
+.sound-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 9999;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(18, 24, 18, 0.9);
+  color: #d8f5a8;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(184, 216, 122, 0.08);
+}
+
+.sound-toggle:hover {
+  transform: scale(1.05);
+}
+
+.sound-toggle:active {
+  transform: scale(0.98);
+}
