@@ -110,6 +110,7 @@
     const startBtn = document.getElementById('startBtn');
 
     const keys = {};
+    const levelMusic = new Audio("Level_1.wav");
 
     const world = {
       width: canvas.width,
@@ -213,6 +214,8 @@
     }
 
     function resetCoreState() {
+      levelMusic.pause();
+      levelMusic.currentTime = 0;
       slug.x = 25;
       slug.y = 245;
       slug.facing = -1;
@@ -244,6 +247,8 @@
     function beginWinReturn() {
       if (winRedirectStarted) return;
       winRedirectStarted = true;
+      levelMusic.pause();
+      levelMusic.currentTime = 0;
 
       localStorage.setItem('saltAltarProgress', '2');
 
@@ -275,12 +280,16 @@
     function startFirstRun() {
       if (countdownActive || gameStarted) return;
       clearKeys();
+      levelMusic.currentTime = 0;
+      levelMusic.play().catch(() => {});
       beginCountdown();
     }
 
     function restartAfterFail() {
       clearKeys();
       resetGame(false);
+      levelMusic.currentTime = 0;
+      levelMusic.play().catch(() => {});
       beginCountdown();
     }
 
@@ -298,6 +307,8 @@
       if (world.timeLeft <= 0) {
         world.lose = true;
         clearKeys();
+        levelMusic.pause();
+        levelMusic.currentTime = 0;
         return;
       }
 
@@ -337,6 +348,8 @@
         if (world.lives <= 0) {
           world.lose = true;
           clearKeys();
+          levelMusic.pause();
+          levelMusic.currentTime = 0;
         }
       }
 
